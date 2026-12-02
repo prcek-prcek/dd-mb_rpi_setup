@@ -3,10 +3,12 @@
 #
 
 # regardless missing suffix, this file is processed as a shell script
-# so escape values accordinly, if needed
+# so
+#   * escape values accordinly if needed
+#   * do NOT add spaces around '='
 
 # IP address you will run server on the meeting
-# It is used or dnsmasq (DNS) configuration only
+# It is used for dnsmasq (DNS) configuration only
 N_IP="192.168.0.200"
 # DNS records configuration
 # in case you add multiple names and multiple domains all

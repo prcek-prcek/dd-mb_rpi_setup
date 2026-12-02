@@ -1,5 +1,5 @@
 # dd-mb_rpi_setup
-Helper scripts to prepare RPi as a server running DD-MB[^1]
+Helper scripts to prepare RPi as a server running DD-MB[^1]  
 It should work on any Debian-13 host as well, but it was not tested.
 
 ## It will install and set up

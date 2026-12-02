@@ -11,38 +11,33 @@ Script should work on any Debian-13 host as well, but it was not tested.
 * optionally generating HW and OS stats
 
 # steps to use it
-## 1. Prepare Raspberry Pi
-  1. Download a Raspberry Pi OS image, version Lite [^2] and place it onto a SD card. You can use a Raspberry Pi Imager [^3]
+## Prepare Raspberry Pi
+* Download a Raspberry Pi OS image, version Lite [^2] and place it onto a SD card. You can use a Raspberry Pi Imager [^3]
 ```
 # linux commands
 wget url_to_the_SD_card_image
 xz -d imagename
 dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
 ```
-  2. Enable sshd and create an admin account  
+* Enable sshd and create an admin account  
   Windows user can use [^4] for reference
-    1. enable ssh
-      * Mount the SD card boot partition (smaller, usually first one)
-      * create and empty file named "ssh" in top level directory of it
-      * unmount the SD card
-```
-# linux commands
-mount /dev/sda1 /mnt && touch /mnt/ssh && umount /mnt
-```
-    2. create the admin user in advance
-<a name="admin-password-setting"></a>
-```
-# linux commands
-pw=$(echo 'mypassword' | openssl passwd -6 -stdin)  # change the mypassword to your desired password
-usr='admin'  # change the username admin to your desired name of an admin account
-```
+  * enable ssh
+    * Mount the SD card boot partition (smaller, usually first one)
+    * create and empty file named "ssh" in top level directory of it
+    * unmount the SD card
+    `# linux commands`  
+    `mount /dev/sda1 /mnt && touch /mnt/ssh && umount /mnt`
+
+  * create the admin user in advance    
+    `# linux commands`
+    <a name="admin-password-setting"></a>
+    `pw=$(echo 'mypassword' | openssl passwd -6 -stdin)  # change the mypassword to your desired password`  
+    `usr='admin'  # change the username admin to your desired name of an admin account`  
     * Mount the SD card boot partition (smaller, usually first one)
     * create file userconf.txt in top level directory of it  
       content of the file will contain a sigle line in username:encrypted_password format
     * unmount SD card
-```
-mount /dev/sda1 /mnt && echo "${usr}:${pw}" > /mnt/userconf.txt && umount /mnt
-```
+    `mount /dev/sda1 /mnt && echo "${usr}:${pw}" > /mnt/userconf.txt && umount /mnt`
 
   3. Remove SD card from your PC and insert it into your Raspberry Pi.
   4. Connect your Raspberry Pi to a network where it can be reached from your computer and also will  have access to the Internet.

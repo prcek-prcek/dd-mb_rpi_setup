@@ -94,6 +94,7 @@ New version is installed to a new directory by default and thus does not have la
 * There is a helper script for this task in home dir.  
   `./deploy_latest_version.sh`
   It downloads and installs the latest available DD-MB release.
+  **In case of using it, the Raspberry Pi needs Internet access.**
 * You can use `download_new_version.sh` and `install_new_version.sh`
   to only download or install new version archive.
 * you can log out from the Raspberry Pi by pressing <Ctrl + D> or issuing `exit` command
@@ -107,8 +108,8 @@ As the running version is determined from `dd-mb-autostart` symlink you can roll
 * editing the symlink to point to a different directory with DD-MB installation
 * starting the DD-MB service again
   `sudo systemctl start dd-mb.service`
-### Backup instance
-It can be feasible have a prepared configuration while running a different one i.e. for backup during testing or experimenting with a layout setup.
+### Backup an instance
+It might be feasible have a prepared configuration while running a different one i.e. for backup during testing or experimenting with a layout setup.
 * ssh to your Raspberry Pi as a DD-MB operator.
   Username and password are configured in config file, default is dd.  
   `ssh dd@IPaddress_OF_RPi`

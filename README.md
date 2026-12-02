@@ -41,46 +41,38 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
 
 * Remove SD card from your PC and insert it into your Raspberry Pi.
 * Connect your Raspberry Pi to a network where it can be reached from your computer and also will  have access to the Internet.
-## Download and run scripts
-  1. log in as the user you've created either over ssh or on the console
-    Windows users have to use a ssh client (for ssh connection o.c.). Long time ago I used to use putty [^5].
-    you need to get a Rapberry Pi IP address - if it has a screen connected it should be shown there otherwise you need to check your DHCP log or use other method to get it.
-```
-IP=rpi_IP_you_found_out
-ssh ${usr}@${IP}
-```
-    password you will be asked is the password you've [set up](#admin-password-setting) previously
+## Download scripts and run them
+* log in as the user you've created either over ssh or on the console  
+   Windows users have to use a ssh client (for ssh connection o.c.). Long time ago I used to use putty [^5].  
+   You need to get a Rapberry Pi IP address - if it has a screen connected it should be shown there otherwise you need to check your DHCP log or use other method to get it.
+   `IP=rpi_IP_you_found_out`  
+   `ssh ${usr}@${IP}`  
+    Password you will be asked is the password you've [set up](#admin-password-setting) previously.
 
-  2. On the RPi install unzip utility
-```
-sudo apt-get install unzip
-```
-    again, password you will be asked is the password you've [set up](#admin-password-setting) previously
-  3. download and unpack the script archive into a new directory
-```
-wget 'https://github.com/prcek-prcek/dd-mb_rpi_setup/archive/refs/heads/main.zip'
-mkdir rpi_setup && pushd rpi_setup && unzip ../master.zip && popd
-```
-  4. edit config file, to fit your needs/environment
-    comments in the file should be explanatory enough
+* On the RPi install unzip utility  
+  `sudo apt-get install unzip`  
+    Again, password you will be asked is the password you've [set up](#admin-password-setting) previously.
+  
+* Download the script archive and unpack it into a new directory.  
+  `wget 'https://github.com/prcek-prcek/dd-mb_rpi_setup/archive/refs/heads/main.zip`  
+  `mkdir rpi_setup && pushd rpi_setup && unzip ../master.zip && popd`  
+* edit config file, to fit your needs/environment  
+  comments in the file should be explanatory enough
+  `nano ./rpi_setup/config`
 > [!CAUTION]
 > I strongly recommend changing at least the password for DD-MB operator
-```
-nano ./rpi_setup/config
-```
 
-  5. use sudo to become a root and run the setup.sh
-```
-sudo ./rpi_setup/setup.sh
-```
-    and again, in case you're asked for password, it is the password you've [set up](#admin-password-setting) previously
-    running the script takes a while it will
-      * update packages
-      * install additional required packages
-      * create a DD-MB app operator DD-MB runs with limited permissions of this user
-      * install the latest version of DD-MB
-      * configure systemd unit to start DD-MB automatically
-      * some more configuration
+
+* the setup.sh as root (using sudo command)  
+  `sudo ./rpi_setup/setup.sh`  
+  and again, in case you're asked for password, it is the password you've [set up](#admin-password-setting) previously  
+  Running the script takes a while. It will
+  * update packages
+  * install additional required packages
+  * create a DD-MB app operator DD-MB runs with limited permissions of this user
+  * install the latest version of DD-MB
+  * configure systemd unit to start DD-MB automatically
+  * some more configuration
 
 ## OPTIONAL - configure stats collecting
   1. `sudo ./rpi_setup/setup_monitoring.sh`

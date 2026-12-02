@@ -57,13 +57,13 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
 * Download the script archive and unpack it into a new directory.  
   `wget 'https://github.com/prcek-prcek/dd-mb_rpi_setup/archive/refs/heads/main.zip'`  
   `mkdir rpi_setup && pushd rpi_setup && unzip ../master.zip && popd`  
-* edit config file, to fit your needs/environment  
-  comments in the file should be explanatory enough  
+* Edit config file, to fit your needs/environment.  
+  Comments in the file should be explanatory enough.  
   `nano ./rpi_setup/config`
 > [!CAUTION]
-> I strongly recommend changing at least the password for DD-MB operator
+> I strongly recommend changing at least the password for DD-MB operator.
 
-* run the setup.sh as root (using sudo command)  
+* Run the setup.sh as root (using sudo command).  
   `sudo ./rpi_setup/setup.sh`  
   And again, in case you're asked for password, it is the [password you've set up](#admin-password-setting) previously.  
   Running the script takes a while. It will
@@ -74,7 +74,7 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
   * configure systemd unit to start DD-MB automatically
   * some more configuration
 
-## optional - configure stats collecting
+## optional - Configure stats collecting
   1. `sudo ./rpi_setup/setup_monitoring.sh`
 
 ## Now it is time to reboot the Raspberry Pi
@@ -83,8 +83,6 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
        `http://IP_OF_RPi/`  # please replace IP_OF-RPi by IP address of the Raspberry Pi.  
        In case you configured stats collecting some graphs should be available at  
        `http://IP_OF_RPi/stats/`
-
-
 
 
 [^1]: [https://github.com/LojzaLlojt/dd-mb](https://github.com/LojzaLlojt/dd-mb)

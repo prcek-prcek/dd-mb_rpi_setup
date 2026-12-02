@@ -28,15 +28,16 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
     `# linux commands`  
     `mount /dev/sda1 /mnt && touch /mnt/ssh && umount /mnt`
 
-  * create the admin user in advance    
+  * Create the admin user in advance.
+    * Generate encrypted password.
+    * Mount the SD card boot partition (smaller, usually first one).
+    * Create file userconf.txt in top level directory of it.  
+      Content of the file will contain a sigle line in username:encrypted_password format.
+    * Unmount SD card.
     `# linux commands`  
-    <a name="admin-password-setting"></a>
+     <a name="admin-password-setting"></a>
     `pw=$(echo 'mypassword' | openssl passwd -6 -stdin)  # change the mypassword to your desired password`  
     `usr='admin'  # change the username admin to your desired name of an admin account`  
-    * Mount the SD card boot partition (smaller, usually first one)
-    * create file userconf.txt in top level directory of it  
-      content of the file will contain a sigle line in username:encrypted_password format
-    * unmount SD card  
     `mount /dev/sda1 /mnt && echo "${usr}:${pw}" > /mnt/userconf.txt && umount /mnt`
 
 * Remove SD card from your PC and insert it into your Raspberry Pi.

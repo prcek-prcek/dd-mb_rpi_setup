@@ -107,7 +107,7 @@ As the running version is determined from `dd-mb-autostart` symlink you can roll
 * editing the symlink to point to a different directory with DD-MB installation
 * starting the DD-MB service again
   `sudo systemctl start dd-mb.service`
-### Duplicate instance with a different configuration
+### Duplicate instance
 It can be feasible have a prepared configuration while running a different one i.e. for backup during testing or experimenting with a layout setup.
 * ssh to your Raspberry Pi as a DD-MB operator.
   Username and password are configured in config file, default is dd.  

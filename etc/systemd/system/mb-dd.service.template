@@ -1,0 +1,49 @@
+[Unit]
+Description=Dopravni Denik Moduly Brno
+Documentation=""
+After=network.target
+After=nginx.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+# Run as the dedicated service user
+User=%%N_USER%%
+Group=%%N_USER%%
+
+# Working directory for the application
+WorkingDirectory=%%N_HOME%%/%%N_AUTOSTART%%
+
+# Path to node - use the full path to avoid PATH issues
+ExecStart=%%N_HOME%%/%%N_AUTOSTART%%/start.sh
+
+# Restart policy
+#Restart=on-failure
+#RestartSec=5
+
+# Environment variables
+#Environment=NODE_ENV=production
+Environment=PORT=%%N_NODE_PORT%%
+
+# Or load from a file (keeps secrets out of the unit file)
+#EnvironmentFile=/opt/%%N_SERVICE_NAME%%/.env
+
+# Resource limits
+# Limit memory to 512MB
+# MemoryMax=1024M
+
+# Security hardening
+NoNewPrivileges=yes
+# ProtectSystem=strict
+# ProtectHome=yes
+# ReadWritePaths=/opt/%%N_SERVICE_NAME%%/logs /tmp
+
+PrivateTmp=no
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=%%N_SERVICE_NAME%%
+
+[Install]
+WantedBy=multi-user.target

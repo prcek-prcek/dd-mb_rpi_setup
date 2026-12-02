@@ -1,0 +1,27 @@
+Target[127.0.0.1_root_boot_fs]: `/usr/local/bin/mrtg/disk.py '/' '/boot/firmware'`
+MaxBytes[127.0.0.1_root_boot_fs]: 100
+MaxBytes2[127.0.0.1_root_boot_fs]: 100
+Title[127.0.0.1_root_boot_fs]: disk usage -- %%HOSTNAME%%
+YLegend[127.0.0.1_root_boot_fs]: %
+ShortLegend[127.0.0.1_root_boot_fs]: &nbsp;%
+kMG[127.0.0.1_root_boot_fs]: ,
+Options[127.0.0.1_root_boot_fs]: gauge,nopercent,unknaszero,avgpeak,withzeroes,growright
+LegendI[127.0.0.1_root_boot_fs]: / use
+LegendO[127.0.0.1_root_boot_fs]: /boot/firmware use
+Colours[127.0.0.1_root_boot_fs]: Cyan#35E8DF,DarkCyan#15BCB4,RED#ff5500,ORANGE#ff0000
+WithPeak[127.0.0.1_root_boot_fs]: wmy
+Unscaled[127.0.0.1_root_boot_fs]: dwmy
+
+Target[127.0.0.1_tmp_run_fs]: `/usr/local/bin/mrtg/disk.py '/tmp' '/run'`
+MaxBytes[127.0.0.1_tmp_run_fs]: 100
+MaxBytes2[127.0.0.1_tmp_run_fs]: 100
+Title[127.0.0.1_tmp_run_fs]: disk usage 2 -- %%HOSTNAME%%
+YLegend[127.0.0.1_tmp_run_fs]: %
+ShortLegend[127.0.0.1_tmp_run_fs]: &nbsp;%
+kMG[127.0.0.1_tmp_run_fs]: ,
+Options[127.0.0.1_tmp_run_fs]: gauge,nopercent,unknaszero,avgpeak,withzeroes,growright
+LegendI[127.0.0.1_tmp_run_fs]: /tmp use
+LegendO[127.0.0.1_tmp_run_fs]: /run use
+Colours[127.0.0.1_tmp_run_fs]: Cyan#35E8DF,DarkCyan#15BCB4,RED#ff5500,ORANGE#ff0000
+WithPeak[127.0.0.1_tmp_run_fs]: wmy
+Unscaled[127.0.0.1_tmp_run_fs]: dwmy

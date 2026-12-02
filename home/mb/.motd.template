@@ -1,0 +1,25 @@
+
+
+######################################################
+
+How to manage DD-MB service
+
+To start/stop/restart service run
+sudo systemctl start|stop|restart %%N_SERVICE_NAME%%
+
+If connected to the Internet you can use
+~/deploy_latest_version.sh
+to download and install the latest version
+
+If connected to the Internet you can use
+~/download_new_version.sh
+to download only the latest version
+
+In case you have an archive here you can use
+~/install_new_version.sh path_to_downloaded_archive [version]
+to install the downloaded archive
+
+[NOT TESTED] To upgrade existing installation to a new version
+put an archive with new version here (i.e. via scp) and run upgrade script
+~/upgrade_to_new_version.sh path_to_downloaded_archive [version]
+

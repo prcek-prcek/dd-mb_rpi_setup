@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<title>%%HOSTNAME%% stats overview</title>
+    <link rel="icon" type="image/x-icon" href="/stats/favicon.ico"/>
+</head>
+<body>
+    <br/>
+	<table>
+		<tr>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_temp.html">teplota<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_temp-day.png"/></a>
+			</td>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_eth0.html">eth0 provoz<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_eth0-day.png"/></a>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_cpu_load_all.html">vytížení CPU<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_cpu_load_all-day.png"/></a>
+			</td>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_mem.html">obsazení paměti<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_mem-day.png"/></a>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_root_boot_fs.html">obsazení disku<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_root_boot_fs-day.png"/></a>
+			</td>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_tmp_run_fs.html">obsazení disku 2<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_tmp_run_fs-day.png"/></a>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_node_load.html">nodejs - využití CPU<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_node_load-day.png"/></a>
+			</td>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_node_mem.html">nodejs - obsazení paměti<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_node_mem-day.png"/></a>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_nginx_load.html">nginx - využití CPU<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_nginx_load-day.png"/></a>
+			</td>
+			<td>
+				<a href="/stats/mrtg-rrd/127.0.0.1_nginx_mem.html">nginx - obsazení paměti<br/>
+				<img src="/stats/mrtg-rrd/127.0.0.1_nginx_mem-day.png"/></a>
+			</td>
+		</tr>
+	</table>
+    <hr/>
+	<a href="/stats/mrtg-rrd/">všechny grafy na netříděné hromadě</a>
+    <br/>
+    <br/>
+    <br/>
+    <br/>
+</body>
+</html>

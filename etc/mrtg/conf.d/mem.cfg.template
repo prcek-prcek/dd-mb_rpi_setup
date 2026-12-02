@@ -1,0 +1,13 @@
+Target[127.0.0.1_mem]: `/usr/local/bin/mrtg/mem.py`
+MaxBytes[127.0.0.1_mem]: 100
+MaxBytes2[127.0.0.1_mem]: 100
+Title[127.0.0.1_mem]: Memory utilization -- %%HOSTNAME%%
+YLegend[127.0.0.1_mem]: %
+ShortLegend[127.0.0.1_mem]: &nbsp;%
+kMG[127.0.0.1_mem]: ,
+Options[127.0.0.1_mem]: gauge,nopercent,unknaszero,avgpeak,withzeroes,growright
+LegendI[127.0.0.1_mem]: memory
+LegendO[127.0.0.1_mem]: swap
+Colours[127.0.0.1_mem]: ORANGE#EF9E6C,VIOLET#D76CEF,ORANGE#E87B35,VIOLET#C01AE6
+WithPeak[127.0.0.1_mem]: wmy
+Unscaled[127.0.0.1_mem]: dwmy

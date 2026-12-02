@@ -1,0 +1,14 @@
+Target[127.0.0.1_throttle]: `sudo /usr/local/bin/mrtg/rpi_throttling.py throttle throttle_h`
+MaxBytes[127.0.0.1_throttle]: 1
+MaxBytes2[127.0.0.1_throttle]: 1
+Title[127.0.0.1_throttle]: Throttling -- %%HOSTNAME%%
+YLegend[127.0.0.1_throttle]: 
+ShortLegend[127.0.0.1_throttle]: 
+kMG[127.0.0.1_throttle]: ,
+Options[127.0.0.1_throttle]: gauge,nopercent,unknaszero,avgpeak,withzeroes,growright,integer
+LegendI[127.0.0.1_throttle]: Current throttling
+LegendO[127.0.0.1_throttle]: Throttle occured
+Colours[127.0.0.1_throttle]: RED#a0a000,ORANGE#a00000,RED#ff5500,ORANGE#ff0000
+WithPeak[127.0.0.1_throttle]: wmy
+Unscaled[127.0.0.1_throttle]: dwmy
+

@@ -1,0 +1,24 @@
+
+
+         [48;5;196m           [0m
+        [48;5;196m             [0m
+[48;5;196m          [0m         [48;5;196m           [0m
+[48;5;196m         [0m           [48;5;196m          [0m
+
+
+[48;5;15m                              [0m
+[48;5;15m                              [0m
+
+
+
+
+IPv4 Address: \4
+IPv6 Address: \6
+
+ssh %%N_USER%%@\4 to update DD-MB application
+(default password was %%N_PW%%)
+
+open http://\4 in your browser to use DD-MB
+
+Debian GNU/Linux \n \l
+

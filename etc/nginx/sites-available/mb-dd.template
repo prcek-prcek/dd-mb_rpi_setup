@@ -1,0 +1,6 @@
+server {
+	listen %%N_NGINX_PORT%%;
+	server_name %%N_SERVICE_NAME%%;
+
+    include conf.d/%%N_SERVICE_NAME%%.*.location;
+}

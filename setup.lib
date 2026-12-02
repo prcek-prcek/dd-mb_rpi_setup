@@ -1,0 +1,76 @@
+# helper functions
+_stderr() {
+    echo "$*" >&2
+}
+
+_err() {
+    _stderr ""
+    _stderr "$*"
+    _stderr ""
+}
+
+_fail1() {
+    _err "$@"
+    exit 1
+}
+
+_fail() {
+    _err "$@"
+    exit 2
+}
+
+_replace_template() {
+    src="$1"
+    dst="$2"
+    tmp=$(mktemp)
+    cp "$src" "$tmp"
+    sed -i 's#%%N_USER%%#'"$N_USER"'#g' "$tmp"
+    sed -i 's#%%N_HOME%%#'"$N_HOME"'#g' "$tmp"
+    sed -i 's#%%N_AUTOSTART%%#'"$N_AUTOSTART"'#g' "$tmp"
+    sed -i 's#%%N_NODE_PORT%%#'"$N_NODE_PORT"'#g' "$tmp"
+    sed -i 's#%%N_NGINX_PORT%%#'"$N_NGINX_PORT"'#g' "$tmp"
+    sed -i 's#%%N_SERVICE_NAME%%#'"$N_SERVICE_NAME"'#g' "$tmp"
+    sed -i 's#%%N_PW%%#'"$N_PW"'#g' "$tmp"
+    sed -i 's#%%N_IP%%#'"$N_IP"'#g' "$tmp"
+    sed -i 's#%%HOSTNAME%%#'"$HOSTNAME"'#g' "$tmp"
+
+    sed -i 's#%%CPU_ID%%#'"$CPU_ID"'#g' "$tmp"
+    sed -i 's#%%IF_NAME%%#'"$IF_NAME"'#g' "$tmp"
+    sed -i 's#%%PROCESS_NAME%%#'"$PROCESS_NAME"'#g' "$tmp"
+    sed -i 's#%%PROCESS_PATTERN%%#'"$PROCESS_PATTERN"'#g' "$tmp"
+
+    mv "$tmp" "$dst"
+}
+
+
+_is_os_supported() {
+    . /etc/os-release
+    if [ "$ID" == "debian" ]; then
+        return 0
+    fi
+    return 1
+}
+
+
+_am_i_root() {
+    id=$(id -u)
+    if [ "$id" == "0" ]; then
+        return 0
+    fi
+    return 1
+}
+
+_is_system_rpi() {
+    model=$(grep -a ^Raspberry /sys/firmware/devicetree/base/model)
+    if [ -n "$model" ]; then
+        if [ xver ==  "x${1}" ]; then
+            # reporting version is requested
+            a=($model)
+            echo "${a[2]}"
+        else
+            echo "Running on $model"
+        fi
+        return 0
+    fi
+    return 1
+}

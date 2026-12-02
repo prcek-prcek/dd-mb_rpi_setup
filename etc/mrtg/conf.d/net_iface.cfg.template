@@ -1,0 +1,4 @@
+Target[127.0.0.1_%%IF_NAME%%]: `/usr/local/bin/mrtg/ifstat.py %%IF_NAME%%`
+MaxBytes[127.0.0.1_%%IF_NAME%%]: 128000000
+Title[127.0.0.1_%%IF_NAME%%]: Traffic for %%IF_NAME%% -- %%HOSTNAME%%
+Options[127.0.0.1_%%IF_NAME%%]: growright,bits,nopercent

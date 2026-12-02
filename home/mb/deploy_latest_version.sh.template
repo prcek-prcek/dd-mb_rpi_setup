@@ -1,0 +1,35 @@
+#!/bin/bash
+
+echo "automatic deploying (download & install) is not supported now"
+echo "     you have to manually download an archive and then you can"
+echo "     use ./install_new_version.sh script" to install it
+exit 0
+
+function _fail() {
+    echo "$*" >&2
+    exit 2
+}
+
+# check we do not run as a root, try to execute it as correct user otherwise
+id=$(id -u)
+if [ "$id" == "0" ]; then
+    sudo -u "%%N_USER%%" "$0"
+    exit 0
+fi
+
+pushd "%%N_HOME%%" || _fail "cannot chdir to %%N_HOME%%"
+
+d=$(mktemp -d -p .)
+pushd "${d}"
+./download_new_version.sh || _fail "downloading archive failed"
+file=$(ls | head -n1)
+if [ -z "$file" ]; then
+    _fail "no downloaded file found"
+fi
+mv ${file} ../
+popd
+rmdir "$d"
+
+./install_new_version.sh "$file"
+
+popd

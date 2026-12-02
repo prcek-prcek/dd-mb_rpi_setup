@@ -1,0 +1,12 @@
+Target[127.0.0.1_temp]: `/usr/local/bin/mrtg/rpi5_temp.sh`
+MaxBytes[127.0.0.1_temp]: 125000
+Title[127.0.0.1_temp]: Temperature -- %%HOSTNAME%%
+YLegend[127.0.0.1_temp]: Celsius
+ShortLegend[127.0.0.1_temp]: &nbsp;&deg;C
+Factor[127.0.0.1_temp]: 0.001
+kMG[127.0.0.1_temp]: ,
+Options[127.0.0.1_temp]: gauge,nopercent,unknaszero,avgpeak,withzeroes,growright,noo
+LegendI[127.0.0.1_temp]: CPU temp
+Colours[127.0.0.1_temp]: RED#a0a000,ORANGE#a00000,RED#ff5500,ORANGE#ff0000
+WithPeak[127.0.0.1_temp]: wmy
+

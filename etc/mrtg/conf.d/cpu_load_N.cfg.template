@@ -1,0 +1,42 @@
+Target[127.0.0.1_cpu_load_%%CPU_ID%%]: 100 - `/usr/local/bin/mrtg/cpu.sh %%CPU_ID%% idle`
+MaxBytes[127.0.0.1_cpu_load_%%CPU_ID%%]: 120
+MaxBytes2[127.0.0.1_cpu_load_%%CPU_ID%%]: 120
+Title[127.0.0.1_cpu_load_%%CPU_ID%%]: CPU%%CPU_ID%% load -- %%HOSTNAME%%
+YLegend[127.0.0.1_cpu_load_%%CPU_ID%%]: %
+ShortLegend[127.0.0.1_cpu_load_%%CPU_ID%%]: &nbsp;%
+kMG[127.0.0.1_cpu_load_%%CPU_ID%%]: ,
+Options[127.0.0.1_cpu_load_%%CPU_ID%%]: gauge,nopercent,unknaszero,avgpeak,withzeroes,growright,noo
+LegendI[127.0.0.1_cpu_load_%%CPU_ID%%]: load
+Colours[127.0.0.1_cpu_load_%%CPU_ID%%]: ORANGE#EF9E6C,VIOLET#D76CEF,ORANGE#E87B35,VIOLET#C01AE6
+WithPeak[127.0.0.1_cpu_load_%%CPU_ID%%]: wmy
+Unscaled[127.0.0.1_cpu_load_%%CPU_ID%%]: dwmy
+
+
+Target[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: `/usr/local/bin/mrtg/cpu.sh %%CPU_ID%%`
+MaxBytes[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: 120
+MaxBytes2[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: 120
+Title[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: CPU%%CPU_ID%% load (usr + sys) -- %%HOSTNAME%%
+YLegend[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: %
+ShortLegend[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: &nbsp;%
+kMG[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: ,
+Options[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: gauge,nopercent,unknaszero,avgpeak,withzeroes,growright
+LegendI[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: usr
+LegendO[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: sys
+Colours[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: ORANGE#EF9E6C,VIOLET#D76CEF,ORANGE#E87B35,VIOLET#C01AE6
+WithPeak[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: wmy
+Unscaled[127.0.0.1_cpu_load_%%CPU_ID%%_usr_sys]: dwmy
+
+
+Target[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: `/usr/local/bin/mrtg/cpu.sh %%CPU_ID%% io_irq`
+MaxBytes[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: 120
+MaxBytes2[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: 120
+Title[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: CPU%%CPU_ID%% load (io + irq) -- %%HOSTNAME%%
+YLegend[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: %
+ShortLegend[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: &nbsp;%
+kMG[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: ,
+Options[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: gauge,nopercent,unknaszero,avgpeak,withzeroes,growright
+LegendI[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: io wait
+LegendO[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: irq
+Colours[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: ORANGE#EF9E6C,VIOLET#D76CEF,ORANGE#E87B35,VIOLET#C01AE6
+WithPeak[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: wmy
+Unscaled[127.0.0.1_cpu_load_%%CPU_ID%%_io_irq]: dwmy

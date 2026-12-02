@@ -1,0 +1,21 @@
+# Global configuration
+
+Logdir: /var/lib/mrtg
+Htmldir:/var/www/html/mrtg/
+Imagedir: /var//www/html/mrtg/
+
+EnableIPv6: no
+
+# update data every 1 minute
+Interval: 1
+
+# use RRDTool to store data
+LogFormat: rrdtool
+
+# default options
+Options[_]: growright, bits
+# minute datapoints for 2 weeks
+RRDRowCount[_]: 20160
+
+# include specific targets
+# find /etc/mrtg/conf.d/ -iname '*.cfg' -print | sed 's/^/Include: /' >> /etc/mrtg/mrtg.cfg

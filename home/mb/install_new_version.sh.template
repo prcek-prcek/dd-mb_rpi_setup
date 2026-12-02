@@ -1,0 +1,186 @@
+#!/bin/bash
+
+callname=$(basename $0 | sed 's/\.sh$//')
+
+package_file="$(realpath $1)"
+pkg_ver="$2"
+
+WORK_DIR="%%N_AUTOSTART%%"
+
+_stderr() {
+	echo "$*" >&2
+}
+
+_err() {
+	_stderr "Error: $*"
+}
+
+_fail() {
+    _err "$*"
+    exit 2
+}
+
+_help() {
+	_stderr ""
+	_stderr "Usage:"
+	_stderr "$0 archive [version]"
+	_stderr ""
+}
+
+_unpack_archive() {
+    archive_name="$1"
+    # try to play safe and handle the possibility that the archive
+    # contains a project including a top level directory as well as the case it doesn't
+
+    # create a temp dir here
+    t=$(mktemp -p ./ -d)
+    pushd "$t"
+
+    # main unpack routine
+    case ${archive_name} in
+        *.zip)
+            unzip -q "${archive_name}"
+            ;;
+        *.tar)
+            tar -xf "${archive_name}"
+            ;;
+        *.tar.gz|*.tgz)
+            tar -xzf "${archive_name}"
+            ;;
+        *)
+            _err "Unknown file suffix $archive_name"
+            _err "  don't know how to unpack it"
+            exit 2
+            ;;
+    esac
+
+    # check number of entries in the current dir
+    entries=$(ls | wc -l)
+    if [ $entries -gt 1 ]; then
+        # very probably top level dir is missing
+        new_name="$(basename ${archive_name}).unpacked"
+        popd
+        mv "$t" "$new_name"
+    elif [ $entries -eq 1 ]; then
+        # just move it to the correct place
+        mv ./* ../
+        popd
+        rmdir "$t"
+    else
+        # empty archive???
+        _err "The archive $archive_name seems to be empty!"
+        exit 2
+    fi
+}
+
+_install() {
+    echo "_install $@"
+    archive_dir="$1"
+    tgt_dir="$2"
+    mv "${archive_dir}" "${tgt_dir}"
+
+    sudo systemctl --no-pager stop %%N_SERVICE_NAME%%
+
+    pushd "$tgt_dir"
+    chmod gou+x ./install.sh
+    ./install.sh
+    chmod gou+x start.sh
+    popd
+
+    rm -f "$WORK_DIR"
+    ln -s "$tgt_dir" "$WORK_DIR"
+
+    if [ -e "${HOME}/nadrazi.zip" ]; then
+        pushd "${WORK_DIR}/sounds"
+        unzip "${HOME}/nadrazi.zip"
+        popd
+    fi
+
+    ## workaround
+    # pushd "${tgt_dir}/src/frontend/node_modules && \
+    # ln -s ./vite/dist dist && \
+    # popd
+
+    # start service
+    sudo systemctl --no-pager restart %%N_SERVICE_NAME%%
+}
+
+_upgrade() {
+    echo "_upgrade $@"
+    archive_dir="$1"
+    tgt_dir="$2"
+    # stop service
+    sudo systemctl --no-pager stop %%N_SERVICE_NAME%%
+    # copy old service data
+    cp -a "$(realpath $WORK_DIR)" "$tgt_dir"
+    # copy new version over it - use tar for it
+    tar -C "$archive_dir" -c | tar -C "$tgt_dir" -x
+    # running install.sh is needed
+    pushd "$tgt_dir"
+    chmod gou+x ./install.sh
+    ./install.sh
+    chmod gou+x start.sh
+    popd
+
+    rm -f "$WORK_DIR"
+    ln -s "$tgt_dir" "$WORK_DIR"
+
+    # start service
+    sudo systemctl --no-pager restart %%N_SERVICE_NAME%%
+}
+
+
+if [ -z "$package_file" ]; then
+	_err "missing parameter archive"
+	_help
+	exit 2
+fi
+
+#if [ -z "$pkg_ver" ]; then
+#	_err "Warning missing parameter version"
+#fi
+
+if [ -f "$package_file" ]; then
+	echo "will process $package_file"
+else
+	_err "$package_file does not exist or is not a regular file"
+    exit 2
+fi
+
+tmpdir=$(mktemp -p ./ -d)
+pushd "${tmpdir}"
+_unpack_archive "${package_file}"
+
+
+pname=$(ls | head -n1)
+popd
+
+nname="${pname}"
+if [ -n "${pkg_ver}" ]; then
+    nname="${nname}-${pkg_ver}"
+fi
+
+if [ -e "${nname}" ]; then
+    _err "seems that this version is on disk already"
+    exit 2
+fi
+
+tgt_dir="${HOME}/${nname}"
+case "${callname}" in
+    install_new_version)
+        _install "${tmpdir}/${pname}" "${tgt_dir}"
+        rm -rf "${tmpdir}"
+        ;;
+    upgrade_to_new_version)
+        rm -rf "${tmpdir}"
+        _upgrade "${package_file}" "${tgt_dir}"
+        ;;
+    *)
+        _err "unknown action ${callname}"
+        exit 3
+esac
+
+
+# check service status
+sleep 2
+systemctl --no-pager status %%N_SERVICE_NAME%%

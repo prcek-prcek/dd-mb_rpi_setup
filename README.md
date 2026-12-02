@@ -33,7 +33,7 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
     * Mount the SD card boot partition (smaller, usually first one).
     * Create file userconf.txt in top level directory of it.  
       Content of the file will contain a sigle line in username:encrypted_password format.
-    * Unmount SD card.
+    * Unmount SD card.  
     `# linux commands`  
      <a name="admin-password-setting"></a>
     `pw=$(echo 'mypassword' | openssl passwd -6 -stdin)  # change the mypassword to your desired password`  
@@ -43,14 +43,14 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
 * Remove SD card from your PC and insert it into your Raspberry Pi.
 * Connect your Raspberry Pi to a network where it can be reached from your computer and also will  have access to the Internet.
 ## Download scripts and run them
-* log in as the user you've created either over ssh or on the console  
+* Log in as the user you've created either over ssh or on the console.  
    Windows users have to use a ssh client (for ssh connection o.c.). Long time ago I used to use putty [^5].  
-   You need to get a Rapberry Pi IP address - if it has a screen connected it should be shown there otherwise you need to check your DHCP log or use other method to get it.
+   You'll need to get a Rapberry Pi IP address - if it has a screen connected, it should be shown there, otherwise you need to check your DHCP log or use other method to get it.  
    `IP=rpi_IP_you_found_out`  
    `ssh ${usr}@${IP}`  
     Password you will be asked is the password you've [set up](#admin-password-setting) previously.
 
-* On the RPi install unzip utility  
+* On the RPi install unzip utility.  
   `sudo apt-get install unzip`  
     Again, password you will be asked is the password you've [set up](#admin-password-setting) previously.
   

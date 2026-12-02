@@ -22,3 +22,4 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
 
 [^1]: [https://github.com/LojzaLlojt/dd-mb](https://github.com/LojzaLlojt/dd-mb)
 [^2]: [https://www.raspberrypi.com/software/operating-systems/](https://www.raspberrypi.com/software/operating-systems/)
+[^3]: [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/)

@@ -46,7 +46,7 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
 * Log in to your Raspberry Pi as the admin user you've created, either over ssh or on the console.  
    Windows users have to use a ssh client (for ssh connection o.c.). Long time ago I used to use putty [^5].  
    You'll need to get a Rapberry Pi IP address - if it has a screen connected, it should be shown there, otherwise you need to check your DHCP log or use other method to get it.  
-   `IP=rpi_IP_you_found_out`  
+   `IP=rpi_IPaddress_you_found_out`  
    `ssh ${usr}@${IP}`  
     Password you will be asked is the [password you've set up](#admin-password-setting) previously during creating the admin account.
 
@@ -54,17 +54,17 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
   `sudo apt-get install unzip`  
     Again, password you will be asked is the [password you've set up](#admin-password-setting) previously.
   
-* Download the script archive and unpack it into a new directory.  
+* Download the script archive and unpack it.  
   `wget 'https://github.com/prcek-prcek/dd-mb_rpi_setup/archive/refs/heads/main.zip'`  
-  `mkdir rpi_setup && pushd rpi_setup && unzip ../master.zip && popd`  
+  `unzip ./main.zip`  
 * Edit config file, to fit your needs/environment.  
   Comments in the file should be explanatory enough.  
-  `nano ./rpi_setup/config`
+  `nano ./dd-mb_rpi_setup-main/config`
 > [!CAUTION]
-> I strongly recommend changing at least the password for DD-MB operator.
+> I strongly recommend changing at least the password (N_PW line) for DD-MB operator.
 
 * Run the setup.sh as root (using sudo command).  
-  `sudo ./rpi_setup/setup.sh`  
+  `sudo ./dd-mb_rpi_setup-main/setup.sh`  
   And again, in case you're asked for password, it is the [password you've set up](#admin-password-setting) previously.  
   Running the script takes a while. It will
   * update packages
@@ -75,15 +75,50 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
   * some more configuration
 
 ## optional - Configure stats collecting
-  1. `sudo ./rpi_setup/setup_monitoring.sh`
+* `sudo ./dd-mb_rpi_setup-main/setup_monitoring.sh`
 
 ## Now it is time to reboot the Raspberry Pi
-  1. `sudo reboot`  
-       After raspberry Pi boots again your DD-MB instance should be available at  
-       `http://IP_OF_RPi/`  # please replace IP_OF-RPi by IP address of the Raspberry Pi.  
-       In case you configured stats collecting some graphs should be available at  
-       `http://IP_OF_RPi/stats/`
+* `sudo reboot`  
+  After raspberry Pi boots up, your DD-MB instance should be available at
+  `http://IPaddress_OF_RPi/`  # please replace IPaddress_OF_RPi by IP address of the Raspberry Pi.  
+  In case you configured stats collecting some graphs should be available at  
+  `http://IPaddress_OF_RPi/stats/`
 
+## More info
+DD-MB is set up to run with limited permissions and store all data in the single directory
+New version is installed to a new directory by default and thus does not have layout and other data you uploaded into previous version. Upgrading with keeping the data is very, very experimental functionality. Currently running version is determined by symlink `dd-mb-autostart` pointing to a current working dir.
+### Deployment of a new DD-MB version
+* ssh to your Raspberry Pi as a DD-MB operator.
+  Username and password are configured in config file, default is dd.  
+  `ssh dd@IPaddress_OF_RPi`
+* There is a helper script for this task in home dir.  
+  `./deploy_latest_version.sh`
+  It downloads and installs the latest available DD-MB release.
+* You can use `download_new_version.sh` and `install_new_version.sh`
+  to only download or install new version archive.
+* you can log out from the Raspberry Pi by pressing <Ctrl + D> or issuing `exit` command
+### Rollback to a previously installed version
+As the running version is determined from `dd-mb-autostart` symlink you can roll back to a previously used version by
+* ssh to your Raspberry Pi as a DD-MB operator.
+  Username and password are configured in config file, default is dd.  
+  `ssh dd@IPaddress_OF_RPi`
+* stopping the DD-MB service  
+  `sudo systemctl stop dd-mb.service`
+* editing the symlink to point to a different directory with DD-MB installation
+* starting the DD-MB service again
+  `sudo systemctl start dd-mb.service`
+### Duplicate instance with a different configuration
+It can be feasible have a prepared configuration while running a different one i.e. for backup during testing or experimenting with a layout setup.
+* ssh to your Raspberry Pi as a DD-MB operator.
+  Username and password are configured in config file, default is dd.  
+  `ssh dd@IPaddress_OF_RPi`
+* stop the DD-MB service
+  `sudo systemctl stop dd-mb.service`
+* copy the whole working directory  
+  `cp -a existing_directory_name new_directory_name`
+* edit the symlink to point to the dir you want to
+* start the DD-MB service again
+  `sudo systemctl start dd-mb.service`
 
 [^1]: [https://github.com/LojzaLlojt/dd-mb](https://github.com/LojzaLlojt/dd-mb)
 [^2]: [https://www.raspberrypi.com/software/operating-systems/](https://www.raspberrypi.com/software/operating-systems/)

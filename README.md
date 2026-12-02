@@ -21,25 +21,25 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
 ```
   2. Enable sshd and create an admin account  
   Windows user can use [^4] for reference
-  2.1. enable ssh
-    * Mount the SD card boot partition (smaller, usually first one)
-    * create and empty file named "ssh" in top level directory of it
-    * unmount the SD card
+    1. enable ssh
+      * Mount the SD card boot partition (smaller, usually first one)
+      * create and empty file named "ssh" in top level directory of it
+      * unmount the SD card
 ```
 # linux commands
 mount /dev/sda1 /mnt && touch /mnt/ssh && umount /mnt
 ```
-  2.2. create the admin user in advance
+    2. create the admin user in advance
 <a name="admin-password-setting"></a>
 ```
 # linux commands
 pw=$(echo 'mypassword' | openssl passwd -6 -stdin)  # change the mypassword to your desired password
 usr='admin'  # change the username admin to your desired name of an admin account
 ```
-      * Mount the SD card boot partition (smaller, usually first one)
-      * create file userconf.txt in top level directory of it  
-        content of the file will contain a sigle line in username:encrypted_password format
-      * unmount SD card
+    * Mount the SD card boot partition (smaller, usually first one)
+    * create file userconf.txt in top level directory of it  
+      content of the file will contain a sigle line in username:encrypted_password format
+    * unmount SD card
 ```
 mount /dev/sda1 /mnt && echo "${usr}:${pw}" > /mnt/userconf.txt && umount /mnt
 ```

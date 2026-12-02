@@ -24,23 +24,23 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
   * enable ssh
     * Mount the SD card boot partition (smaller, usually first one)
     * create and empty file named "ssh" in top level directory of it
-    * unmount the SD card
+    * unmount the SD card  
     `# linux commands`  
     `mount /dev/sda1 /mnt && touch /mnt/ssh && umount /mnt`
 
   * create the admin user in advance    
-    `# linux commands`
+    `# linux commands`  
     <a name="admin-password-setting"></a>
     `pw=$(echo 'mypassword' | openssl passwd -6 -stdin)  # change the mypassword to your desired password`  
     `usr='admin'  # change the username admin to your desired name of an admin account`  
     * Mount the SD card boot partition (smaller, usually first one)
     * create file userconf.txt in top level directory of it  
       content of the file will contain a sigle line in username:encrypted_password format
-    * unmount SD card
+    * unmount SD card  
     `mount /dev/sda1 /mnt && echo "${usr}:${pw}" > /mnt/userconf.txt && umount /mnt`
 
-  3. Remove SD card from your PC and insert it into your Raspberry Pi.
-  4. Connect your Raspberry Pi to a network where it can be reached from your computer and also will  have access to the Internet.
+* Remove SD card from your PC and insert it into your Raspberry Pi.
+* Connect your Raspberry Pi to a network where it can be reached from your computer and also will  have access to the Internet.
 ## Download and run scripts
   1. log in as the user you've created either over ssh or on the console
     Windows users have to use a ssh client (for ssh connection o.c.). Long time ago I used to use putty [^5].

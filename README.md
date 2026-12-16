@@ -56,7 +56,7 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
   
 * Download the script archive and unpack it into a new directory.  
   `wget 'https://github.com/prcek-prcek/dd-mb_rpi_setup/archive/refs/heads/main.zip'`  
-  `mkdir rpi_setup && pushd rpi_setup && unzip ../master.zip && popd`  
+  `unzip ./main.zip && mv dd-mb_rpi_setup-main rpi_setup`  
 * Edit config file, to fit your needs/environment.  
   Comments in the file should be explanatory enough.  
   `nano ./rpi_setup/config`
@@ -69,7 +69,7 @@ dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
   Running the script takes a while. It will
   * update packages
   * install additional required packages
-  * create a DD-MB app operator. DD-MB runs with limited permissions of this user.
+  * create account for DD-MB app operator. DD-MB runs with limited permissions of this user.
   * install the latest version of DD-MB
   * configure systemd unit to start DD-MB automatically
   * some more configuration

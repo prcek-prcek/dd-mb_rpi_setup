@@ -1,10 +1,5 @@
 #!/bin/bash
 
-echo "automatic deploying (download & install) is not supported now"
-echo "     you have to manually download an archive and then you can"
-echo "     use ./install_new_version.sh script" to install it
-exit 0
-
 function _fail() {
     echo "$*" >&2
     exit 2
@@ -21,7 +16,9 @@ pushd "%%N_HOME%%" || _fail "cannot chdir to %%N_HOME%%"
 
 d=$(mktemp -d -p .)
 pushd "${d}"
-./download_new_version.sh || _fail "downloading archive failed"
+
+%%N_HOME%%/download_new_version.sh || _fail "downloading archive failed"
+
 file=$(ls | head -n1)
 if [ -z "$file" ]; then
     _fail "no downloaded file found"

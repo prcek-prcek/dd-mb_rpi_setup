@@ -2,12 +2,7 @@
 
 set -o pipefail
 
-echo "automatic downloading is not supported now"
-echo "     you have to manually download an archive and then you can"
-echo "     use ./install_new_version.sh script" to install it
-exit 0
-
-apiurl=https://api.github.com/repos/LojzaLlojt/dd-mb/releases/latest
+apiurl="https://api.github.com/repos/LojzaLlojt/dd-mb/releases/latest"
 
 tmp=$(mktemp)
 curl -s "$apiurl" > ${tmp}
@@ -15,15 +10,34 @@ if [ $? -ne 0 ]; then
     echo "Detecting the latest version failed" >&2
     rm -f ${tmp}
     exit 1
-fi 
+fi
 
 url=$(jq -r '.assets[] | select(.name | endswith (".tar.gz")) | .browser_download_url' ${tmp} | head -n 1)
 if [ $? -ne 0 ]; then
-    echo "Detecting the latest version failed" >&2
+    echo "Detecting the latest version tarbal failed" >&2
     cat ${tmp}
     rm -f ${tmp}
     exit 1
 fi
 
-echo "${url}" | head -n 1 | xargs -I {} wget {}
+if [ -z "${url}" ]; then
+    # asset is not found try tarball_url
+    url=$(jq -r '.tarball_url' ${tmp} | head -n 1)
+    if [ $? -ne 0 ]; then
+        echo "Detecting the latest version tarbal attempt 2 failed" >&2
+        cat ${tmp}
+        rm -f ${tmp}
+        exit 1
+    fi
+fi
+
+output_file=""
+if [[ "${url}" == *".tar.gz" || "${url}" == *".tgz" || ${url} == *".zip" ]]; then
+    :
+else
+    vername=$(jq -r '.name' ${tmp} | head -n 1)
+    output_file="-O ${vername}.tar.gz"
+fi
+
+echo "${url}" | head -n 1 | xargs -I {} wget ${output_file} {}
 rm -f ${tmp}

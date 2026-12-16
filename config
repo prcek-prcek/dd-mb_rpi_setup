@@ -24,7 +24,9 @@ N_SERVERNAMES=('dd' 'mb-dd' 'dd-mb', 'ddmb', 'mbdd')
 # domains to add to servername
 N_DOMAINS=('lan')
 
-# user for dd-mb management
+# DD-MB operator settings
+# DD-MB app will run with this user permisions
+# and user is used for managing it (install, update, stop/start)
 # login
 N_USER="dd"
 # password in cleartext

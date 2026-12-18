@@ -1,87 +1,86 @@
 # dd-mb_rpi_setup
-Helper scripts to prepare a Raspberry Pi as a server running DD-MB [^1]  
-Script should work on any Debian-13 host as well, but it was not tested.
+Helper scripts for setting up a Raspberry Pi as a server running DD-MB [^1].  
+The scripts should also work on any Debian 13 host, but this has not been tested.
 
-## It will install and set up
+## What the scripts install and configure
 * DD-MB NodeJS app
 * nginx as a reverse proxy for DD-MB NodeJS app
-* DNS server resolving sever name (you can use it together with DHCP server
-  in your LAN on modellers meeting)
+* A DNS server that resolves the server name (you can use it with a DHCP server
+  on your modelling-meeting LAN)
 * user and scripts for deploying and updating DD-MB
-* optionally generating HW and OS stats
+* optional hardware and operating system statistics collection
 
-# steps to use it
+# Steps to use the scripts
 ## Prepare Raspberry Pi
-* Download a Raspberry Pi OS image, version Lite [^2] and place it onto a SD card. You can use a Raspberry Pi Imager [^3]
+* Download a Raspberry Pi OS Lite image [^2] and write it to an SD card. You can use Raspberry Pi Imager [^3].
 ```
-# linux commands
+# Linux commands
 wget url_to_the_SD_card_image
 xz -d imagename
-dd if=imagename of=/dev/sda bs=1M   # change the /dev/sda accordingly
+dd if=imagename of=/dev/sda bs=1M   # change /dev/sda to match your device
 ```
-* Enable sshd and create an admin account  
-  Windows users can use [^4] for reference
-  * enable ssh
-    * Mount the SD card boot partition (smaller, usually first one)
-    * create and empty file named "ssh" in top level directory of it
-    * unmount the SD card  
-    `# linux commands`  
+* Enable SSH and create an admin account. Windows users can refer to [^4].
+  * Enable SSH:
+    * Mount the SD card's boot partition (the smaller one, usually the first).
+    * Create an empty file named `ssh` in its top-level directory.
+    * Unmount the SD card.  
+    `# Linux commands`  
     `mount /dev/sda1 /mnt && touch /mnt/ssh && umount /mnt`
 
-  * Create the admin user in advance.
-    * Generate encrypted password.
-    * Mount the SD card boot partition (smaller, usually first one).
-    * Create file userconf.txt in top level directory of it.  
-      Content of the file will contain a sigle line in `username:encrypted_password` format.
-    * Unmount SD card.  
-    `# linux commands`  
+  * Create the admin user in advance:
+    * Generate an encrypted password.
+    * Mount the SD card's boot partition (the smaller one, usually the first).
+    * Create a file named `userconf.txt` in its top-level directory. It should
+      contain a single line in `username:encrypted_password` format.
+    * Unmount the SD card.  
+    `# Linux commands`  
      <a name="admin-password-setting"></a>
     `pw=$(echo 'mypassword' | openssl passwd -6 -stdin)  # change the mypassword to your desired password`  
     `usr='admin'  # change the username admin to your desired name of an admin account`  
     `mount /dev/sda1 /mnt && echo "${usr}:${pw}" > /mnt/userconf.txt && umount /mnt`
 
-* Remove SD card from your PC and insert it into your Raspberry Pi.
-* Connect your Raspberry Pi to a network where it can be reached from your computer and also will  have access to the Internet.
+* Remove the SD card from your PC and insert it into your Raspberry Pi.
+* Connect your Raspberry Pi to a network where it can be reached from your computer and has access to the Internet.
 ## Download scripts and run them
-* Log in to your Raspberry Pi as the admin user you've created, either over ssh or on the console.  
-   Windows users have to use a ssh client (for ssh connection o.c.). Long time ago I used to use putty [^5].  
-   You'll need to get a Rapberry Pi IP address - if it has a screen connected, it should be shown there, otherwise you need to check your DHCP log or use other method to get it.  
+* Log in to your Raspberry Pi as the admin user you created, either over SSH or at the console.  
+   Windows users will need an SSH client. I used PuTTY [^5] in the past.  
+   Find your Raspberry Pi's IP address. If a screen is connected, it may be shown there; otherwise, check your DHCP log or use another method.  
    `IP=rpi_IP_you_found_out`  
    `ssh ${usr}@${IP}`  
-    Password you will be asked is the [password you've set up](#admin-password-setting) previously during creating the admin account.
+    When prompted, enter the [password you set](#admin-password-setting) while creating the admin account.
 
-* On the RPi install unzip utility.  
+* Install the `unzip` utility on the Raspberry Pi.  
   `sudo apt-get install unzip`  
-    Again, password you will be asked is the [password you've set up](#admin-password-setting) previously.
+    If prompted, enter the [password you set](#admin-password-setting) earlier.
   
-* Download the script archive and unpack it into a new directory.  
+* Download the script archive and extract it into a new directory.  
   `wget 'https://github.com/prcek-prcek/dd-mb_rpi_setup/archive/refs/heads/main.zip'`  
   `unzip ./main.zip && mv dd-mb_rpi_setup-main rpi_setup`  
-* Edit config file, to fit your needs/environment.  
-  Comments in the file should be explanatory enough.  
+* Edit the configuration file to suit your needs and environment.  
+  The comments in the file explain the available settings.  
   `nano ./rpi_setup/config`
 > [!CAUTION]
 > I strongly recommend changing at least the password for DD-MB operator.
 
-* Run the setup.sh as root (using sudo command).  
+* Run `setup.sh` as root using `sudo`.  
   `sudo ./rpi_setup/setup.sh`  
-  And again, in case you're asked for password, it is the [password you've set up](#admin-password-setting) previously.  
-  Running the script takes a while. It will
+  If prompted, enter the [password you set](#admin-password-setting) earlier.  
+  The script may take a while to run. It will:
   * update packages
   * install additional required packages
-  * create account for DD-MB app operator. DD-MB runs with limited permissions of this user.
+  * create an account for the DD-MB app operator. DD-MB runs with this user's limited permissions.
   * install the latest version of DD-MB
   * configure systemd unit to start DD-MB automatically
-  * some more configuration
+  * apply additional configuration
 
-## optional - Configure stats collecting
+## Optional: Configure statistics collection
   1. `sudo ./rpi_setup/setup_monitoring.sh`
 
-## Now it is time to reboot the Raspberry Pi
+## Reboot the Raspberry Pi
   1. `sudo reboot`  
-       After raspberry Pi boots again your DD-MB instance should be available at  
-       `http://IP_OF_RPi/`  # please replace IP_OF-RPi by IP address of the Raspberry Pi.  
-       In case you configured stats collecting some graphs should be available at  
+       After the Raspberry Pi reboots, your DD-MB instance should be available at  
+       `http://IP_OF_RPi/`  # replace IP_OF_RPi with the Raspberry Pi's IP address.  
+       If you configured statistics collection, graphs should be available at  
        `http://IP_OF_RPi/stats/`
 
 

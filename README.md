@@ -13,11 +13,16 @@ The scripts should also work on any Debian 13 host, but this has not been tested
 # Steps to use the scripts
 ## Prepare Raspberry Pi
 * Download a Raspberry Pi OS Lite image [^2] and write it to an SD card. You can use Raspberry Pi Imager [^3].
+
 ```
 # Linux commands
 wget url_to_the_SD_card_image
 xz -d imagename
-dd if=imagename of=/dev/sda bs=1M   # change /dev/sda to match your device
+```
+> [!CAUTION]
+> Double-check the device (/dev/sda) name! If you use wrong one, you irreversibly destroy your data.
+```
+sudo dd if=imagename of=/dev/sda bs=1M   # change /dev/sda to match your device
 ```
 * Enable SSH and create an admin account. Windows users can refer to [^4].
   * Enable SSH:
